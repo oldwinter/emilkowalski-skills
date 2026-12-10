@@ -1,4 +1,4 @@
-<a href="http://aiforui.dev/">
+<a href="https://aiforui.dev/">
 <img width="360" height="202" alt="opengraph-image 2" src="https://github.com/user-attachments/assets/84fca9a6-0b2b-4927-8f48-f3ce194a5c47" />
 </a>
 
@@ -6,10 +6,17 @@
 
 ## 中文版安装（oldwinter fork）
 
-这是上游 `emilkowalski/skills` 的中文化 fork。安装后直接读取 `skills/*/SKILL.md` 中的中文执行导读和上游权威正文；当前 18 个 skill（含 `animate`、`animate-expo`、`choreograph`、`gestures`、`animation-performance`、`remove-animations`、`mobile-native`、`break-ui`、`write-swift` 与 `ask-sonner`）均含中文执行导读。
+这是上游 `emilkowalski/skills` 的中文化 fork。安装后直接读取 `skills/*/SKILL.md`：每个入口先给简体中文执行导读，再保留上游英文执行规范。当前 22 个 skill 都是中文 runtime 入口，包括新增的 `ask-emil`、`fix-layout-shift`、`interrupt-ui` 与 `learn-taste`。
 
 ```bash
 npx skills add oldwinter/emilkowalski-skills --full-depth
+```
+
+Claude Code 插件安装指向同一中文 fork。插件名为 `emil`，调用时使用 `/emil:animate`、`/emil:review-animations` 这类命名空间命令：
+
+```text
+/plugin marketplace add oldwinter/emilkowalski-skills
+/plugin install emil@emilkowalski
 ```
 
 [![skills.sh](https://skills.sh/b/emilkowalski/skills)](https://skills.sh/emilkowalski/skills)
@@ -26,13 +33,15 @@ So learn to code, design, or develop expertise in any other field. It’s extrem
 
 You can stay up to date with my skills here:
 
-[Sign Up To The Newsletter](https://aiforui.dev/skills/updates)
+[Sign Up To The Newsletter](https://aiforui.dev/newsletter)
 
 ## Install
 
 ```bash
 npx skills@latest add oldwinter/emilkowalski-skills --full-depth
 ```
+
+Every skill page at [aiforui.dev/skills](https://aiforui.dev/skills) shows when to use the skill, an example of the result, and prompts to try.
 
 ## Why use it?
 
@@ -48,52 +57,25 @@ This is your shortcut to great interfaces. A shortcut to stand out in a sea of s
 
 ## Reference
 
-Pick by the job. These skills do not overlap: writing motion, reviewing a diff, auditing a repo, and hunting for places that should move are four different next steps.
-
-| You need to | Use | Does not |
-| --- | --- | --- |
-| Write one web animation | [animate](./skills/animate/SKILL.md) | Review a diff, audit a repo, or hunt for opportunities |
-| Write one React Native / Expo animation | [animate-expo](./skills/animate-expo/SKILL.md) | Touch web CSS / Motion |
-| Coordinate several elements that move together | [choreograph](./skills/choreograph/SKILL.md) | Fix dropped frames or review a diff |
-| Build drag, swipe, and sheet gestures | [gestures](./skills/gestures/SKILL.md) | Design motion from scratch |
-| Make a web app feel native on phones | [mobile-native](./skills/mobile-native/SKILL.md) | Build React Native or design motion |
-| Stress-test a UI with worst-case data | [break-ui](./skills/break-ui/SKILL.md) | Redesign the component or fix findings without approval |
-| Review a motion diff | [review-animations](./skills/review-animations/SKILL.md) | Write features or change code |
-| Audit every animation and write plans | [improve-animations](./skills/improve-animations/SKILL.md) | Apply the fixes |
-| Find places that should (or must not) move | [find-animation-opportunities](./skills/find-animation-opportunities/SKILL.md) | Implement or review existing motion |
-| Remove motion the app doesn't need | [remove-animations](./skills/remove-animations/SKILL.md) | Write new animation or review a diff |
-| Fix animations that drop frames | [animation-performance](./skills/animation-performance/SKILL.md) | Write a new animation from scratch |
-| Name a motion effect | [animation-vocabulary](./skills/animation-vocabulary/SKILL.md) | Design or build it |
-| Ask a design-engineering question | [emil-design-eng](./skills/emil-design-eng/SKILL.md) | Run a specialized motion workflow |
-| Build Apple-style fluid UI on the web | [apple-design](./skills/apple-design/SKILL.md) | Write Expo or Swift |
-| Pick a library instead of hand-rolling | [pick-ui-library](./skills/pick-ui-library/SKILL.md) | Invent a toast, dropdown, or chart |
-| Compare several live UI variants | [prototype](./skills/prototype/SKILL.md) | Review existing UI or pick a dependency |
-| Wire or debug [Sonner](https://sonner.emilkowal.ski) | [ask-sonner](./skills/ask-sonner/SKILL.md) | Hand-roll a toast |
-| Write or review Swift | [write-swift](./skills/write-swift/SKILL.md) | Touch web or Expo motion |
-
-### Motion — write
-
-- **[animate](./skills/animate/SKILL.md)** — Implements one web animation (curve, duration, properties). Exact recipes: [RECIPES.md](./skills/animate/RECIPES.md).
-- **[animate-expo](./skills/animate-expo/SKILL.md)** — Same bar for Expo: gestures, sheets, haptics, screen transitions, UI-thread motion. Recipes: [RECIPES.md](./skills/animate-expo/RECIPES.md).
-- **[choreograph](./skills/choreograph/SKILL.md)** — Coordinate several elements that animate together: what leads, what follows, what runs in parallel, and what should not move at all.
-- **[gestures](./skills/gestures/SKILL.md)** — Build drag, swipe, and sheet interactions that track the finger 1:1, carry the release speed, and can be caught mid-animation.
-
-### Motion — review, plan, hunt
-
-- **[review-animations](./skills/review-animations/SKILL.md)** — Strict review of a motion diff. Precise values: [STANDARDS.md](./skills/review-animations/STANDARDS.md).
-- **[improve-animations](./skills/improve-animations/SKILL.md)** — Read-only audit, then self-contained plans. Playbook: [AUDIT.md](./skills/improve-animations/AUDIT.md). Plan shape: [PLAN-TEMPLATE.md](./skills/improve-animations/PLAN-TEMPLATE.md).
-- **[find-animation-opportunities](./skills/find-animation-opportunities/SKILL.md)** — Search for seams that should move, and reject the ones that must not.
-- **[remove-animations](./skills/remove-animations/SKILL.md)** — Remove the animations an app does not need: motion on keyboard shortcuts, fade-ins on every section, delay on every tooltip in a group.
-- **[animation-performance](./skills/animation-performance/SKILL.md)** — Fix animations that drop frames, including the subtle issues most agents miss.
-
-### Design, libraries, native
-
-- **[emil-design-eng](./skills/emil-design-eng/SKILL.md)** — General design-engineering philosophy (animation plus UI polish). Component patterns: [COMPONENTS.md](./skills/emil-design-eng/COMPONENTS.md). Performance reference: [PERFORMANCE.md](./skills/emil-design-eng/PERFORMANCE.md).
-- **[animation-vocabulary](./skills/animation-vocabulary/SKILL.md)** — Reverse-lookup: vague description → exact motion term.
-- **[apple-design](./skills/apple-design/SKILL.md)** — Apple interface and fluid-motion principles, translated for the web.
-- **[pick-ui-library](./skills/pick-ui-library/SKILL.md)** — Opinionated library pick for toasts, menus, charts, and similar tasks.
-- **[prototype](./skills/prototype/SKILL.md)** — Build several genuinely different versions behind a picker. Picker spec: [PICKER.md](./skills/prototype/PICKER.md).
-- **[mobile-native](./skills/mobile-native/SKILL.md)** — Fix mobile-web viewport, touch, scroll, safe-area, and browser-chrome behavior; verify device-only behavior on real hardware.
-- **[break-ui](./skills/break-ui/SKILL.md)** — Stress-test a UI with realistic worst-case data and report each failure before fixing it. Test data: [CATALOG.md](./skills/break-ui/CATALOG.md).
-- **[ask-sonner](./skills/ask-sonner/SKILL.md)** — Sonner setup, styling, recipes, and common failures. Prop tables: [API.md](./skills/ask-sonner/API.md).
-- **[write-swift](./skills/write-swift/SKILL.md)** — Modern Swift: value types, Swift 6 concurrency, generics, performance, Swift Testing.
+- **[emil-design-eng](./skills/emil-design-eng/SKILL.md)** — The main skill that consists of mostly animation, but also some design advice. Component patterns: [COMPONENTS.md](./skills/emil-design-eng/COMPONENTS.md). Performance reference: [PERFORMANCE.md](./skills/emil-design-eng/PERFORMANCE.md).
+- **[animate](./skills/animate/SKILL.md)** — Builds an animation from scratch while choosing the correct curve, duration, properties, and so on. Exact recipes: [RECIPES.md](./skills/animate/RECIPES.md).
+- **[animate-expo](./skills/animate-expo/SKILL.md)** — The same bar, for React Native and Expo: gestures, sheets, haptics, screen transitions, and keeping motion off the JS thread. Recipes: [RECIPES.md](./skills/animate-expo/RECIPES.md).
+- **[review-animations](./skills/review-animations/SKILL.md)** — Review your animations in a strict way, based on my rules. Precise values: [STANDARDS.md](./skills/review-animations/STANDARDS.md).
+- **[improve-animations](./skills/improve-animations/SKILL.md)** — Audit all the animations in your codebase and get prioritized, self-contained plans that any agent can execute. Playbook: [AUDIT.md](./skills/improve-animations/AUDIT.md). Plan shape: [PLAN-TEMPLATE.md](./skills/improve-animations/PLAN-TEMPLATE.md).
+- **[find-animation-opportunities](./skills/find-animation-opportunities/SKILL.md)** — Search your UI for places that would genuinely benefit from motion, while also telling you what not to animate.
+- **[remove-animations](./skills/remove-animations/SKILL.md)** — The opposite of finding opportunities: remove the animations your app doesn't need, think of motion on keyboard shortcuts, fade-ins on every section, and delay on every tooltip in a group.
+- **[choreograph](./skills/choreograph/SKILL.md)** — Coordinate several elements that animate together: what leads, what follows, what runs in parallel, and what shouldn't move at all. Recipes: [RECIPES.md](./skills/choreograph/RECIPES.md).
+- **[animation-performance](./skills/animation-performance/SKILL.md)** — Fix animations that drop frames. It includes lots of subtle issues that most agents miss.
+- **[animation-vocabulary](./skills/animation-vocabulary/SKILL.md)** — Get better animations from an AI by telling it exactly what you want by using the right words.
+- **[apple-design](./skills/apple-design/SKILL.md)** — Apple’s principles for interface design and fluid motion, distilled from their WWDC design talks and translated for the web.
+- **[gestures](./skills/gestures/SKILL.md)** — Build drag, swipe, and sheet interactions that track the finger 1:1, carry the speed of the release, and can be caught mid-animation.
+- **[pick-ui-library](./skills/pick-ui-library/SKILL.md)** — Have your agent pick the right library for the task based on libraries I use and trust, instead of letting AI hand-roll a toast component or install an abandoned package.
+- **[prototype](./skills/prototype/SKILL.md)** — Build multiple different versions of a UI piece you describe and go through them using a switcher. Picker spec: [PICKER.md](./skills/prototype/PICKER.md).
+- **[mobile-native](./skills/mobile-native/SKILL.md)** — Make your web app feel native on a phone: sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, safe areas, and the rest of the small fixes that separate a website from an app.
+- **[break-ui](./skills/break-ui/SKILL.md)** — Try to break the UI you built with worst-case data: long names, unusual emails, one-letter names, huge counts, empty lists, long labels. Test data: [CATALOG.md](./skills/break-ui/CATALOG.md).
+- **[fix-layout-shift](./skills/fix-layout-shift/SKILL.md)** — Load every page on a slow connection at mobile and desktop widths, record every layout shift (on load and after interaction), fix the cause instead of the symptom, and get a before and after video of every fix. Shift catalog: [CATALOG.md](./skills/fix-layout-shift/CATALOG.md).
+- **[interrupt-ui](./skills/interrupt-ui/SKILL.md)** — Interrupt every animation in your app halfway, and fix the ones that jump, restart, or ignore your clicks.
+- **[learn-taste](./skills/learn-taste/SKILL.md)** — Run it at the end of a session. It collects every design correction you made, including the edits you made yourself, and turns each one into a rule with its reason in your `DESIGN.md`, so the next agent doesn’t make the same mistake.
+- **[ask-emil](./skills/ask-emil/SKILL.md)** — Not sure which skill to use? Describe your situation and it points you to the right skill, or the right sequence of them, from idea to shipped.
+- **[ask-sonner](./skills/ask-sonner/SKILL.md)** — Your guide to working with [Sonner](https://sonner.emilkowal.ski), my toast library. Contains setup, styling, recipes, and fixes for the most common issues. Prop tables: [API.md](./skills/ask-sonner/API.md).
+- **[write-swift](./skills/write-swift/SKILL.md)** — Write modern Swift. Includes: value types, Swift 6 concurrency, generics, performance, and Swift Testing.

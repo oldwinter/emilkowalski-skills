@@ -5,24 +5,19 @@ description: Find the animations an interface doesn't need and remove them — m
 
 ## 中文执行导读
 
-这是 `remove-animations` 的中文 runtime 入口。
-
-中文请求命中本 skill 时，做的是「减法」：移除应用不需要的动画，例如键盘快捷键上的动效、每个区块的淡入、一组 tooltip 的逐个延迟。先列出候选并说明移除理由，再按下方上游流程执行。
-
-输出说明使用简体中文；保留动画术语、库名、API 名、精确数值、命令、路径、URL 和代码。移除前确认该动效没有承载状态变化或可访问性提示。
-
+这是 `remove-animations` 的中文 runtime 入口。只做减法：删除或减弱无法说明用途的动效，并清理遗留代码。不要新增或重调动效；术语、数值和代码保持原样。
 
 # Removing Animations
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user runs this skill on its own, with no request attached, reply only with:
 
 > I'm ready to remove the animations your interface doesn't need, my knowledge comes from Emil Kowalski's animation philosophy.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request.
 
-A subtraction skill. It does ONE thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
+A subtraction skill. It does one thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
 
 ## Operating Posture
 
@@ -61,7 +56,7 @@ Can you name its purpose — feedback, spatial consistency, state indication, pr
 │        └── No → DELETE.
 └── Yes → Is it seen tens of times a day (hover, frequent toggles, list expansion)?
           ├── Yes → REDUCE to the near-imperceptible version (see "Reducing").
-          └── No → Is it over budget (UI animation > 300ms, or a slide/scale where a fade would carry the same meaning)?
+          └── No → Is it over budget (UI animation > 300ms outside the modal, drawer, sheet, and toast exceptions, or a slide/scale where a fade would carry the same meaning)?
                    ├── Yes → REDUCE.
                    └── No → KEEP.
 ```
@@ -74,9 +69,9 @@ Reduce means a smaller version of the same motion, never a different animation:
 
 | Today | Reduced to |
 | --- | --- |
-| Hover with scale, lift, or shadow growth | Color/opacity change only, ≤150ms, `ease` |
-| Slide or scale entrance on a frequent surface | Opacity only, 150ms, `ease-out` |
-| UI animation over 300ms | 200–250ms, same curve |
+| Hover with scale, lift, or shadow growth | Color/opacity change only, ≤150ms, existing curve |
+| Slide or scale entrance on a frequent surface | Opacity only, 150ms, existing curve |
+| UI animation over 300ms (not a modal, drawer, sheet, or toast) | 200–250ms, same curve |
 | Stagger over 80ms per item, or over 300ms total | Cap at 30ms per item, or drop the stagger and fade the group as one |
 | Infinite loop (pulse, shimmer, glow) on a persistent element | Run once, or remove the loop and keep the static end state |
 
@@ -138,7 +133,7 @@ If the motion library is no longer imported anywhere, say so and propose removin
 1. **Recon.** Identify the stack, motion libraries, where motion lives (global CSS, tokens, Tailwind config, component props), and the product's personality — a crisp dashboard keeps less than a playful consumer app. Build a frequency map of the animated surfaces.
 2. **Sweep** the hunt list. Done when every hunt class has either yielded candidates with `file:line` evidence or been explicitly cleared.
 3. **Gate** every candidate through the tree. Record the deciding branch.
-4. **Check hazards** for each Delete and Reduce.
+4. **Check hazards** for each Delete and Reduce. Done when each one lists the hazards that applied, or "none".
 5. **Edit.** Apply the deletions and reductions, then the cleanup.
 6. **Verify.** Run the type checker and tests if the project has them. Grep for every removed keyframe, class, and variant name to confirm nothing still references it.
 7. **Report** in the format below.
@@ -152,12 +147,12 @@ One row per change, ordered by how often the user hits it:
 | # | Location | Was | Verdict | Deciding branch |
 | --- | --- | --- | --- | --- |
 | 1 | `CommandMenu.tsx:24` | 200ms scale + fade on open/close | Deleted | Keyboard-triggered |
-| 2 | `ProjectCard.tsx:31` | `hover:scale-105` with shadow growth | Reduced → border color, 150ms `ease` | Tens/day hover |
+| 2 | `ProjectCard.tsx:31` | `hover:scale-105` with shadow growth | Reduced → border color, 150ms, same curve | Tens/day hover |
 | 3 | `sections/*.tsx` | `whileInView` fade-up on 9 sections | Deleted, `initial` opacity removed | No purpose |
 
-### Part 2 — Kept (REQUIRED)
+### Part 2 — Kept
 
-List 2–5 animations you considered and deliberately kept, each with the purpose that saved it:
+List up to 5 animations you considered and deliberately kept, each with the purpose that saved it. If none survived the gate, say so:
 
 - `Toast.tsx:41` — enter from bottom edge. **Kept: prevents a jarring change; occasional frequency.**
 - `Onboarding.tsx:88` — success confetti. **Kept: rare, first-time moment.**

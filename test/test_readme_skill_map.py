@@ -14,16 +14,24 @@ SKILLS = ROOT / "skills"
 SKILL_NAMES = (
     "animate",
     "animate-expo",
+    "animation-performance",
     "animation-vocabulary",
     "apple-design",
+    "ask-emil",
     "ask-sonner",
     "break-ui",
+    "choreograph",
     "emil-design-eng",
     "find-animation-opportunities",
+    "fix-layout-shift",
+    "gestures",
     "improve-animations",
+    "interrupt-ui",
+    "learn-taste",
     "mobile-native",
     "pick-ui-library",
     "prototype",
+    "remove-animations",
     "review-animations",
     "write-swift",
 )
@@ -31,12 +39,14 @@ SKILL_NAMES = (
 COMPANIONS = (
     "skills/animate/RECIPES.md",
     "skills/animate-expo/RECIPES.md",
+    "skills/choreograph/RECIPES.md",
     "skills/review-animations/STANDARDS.md",
     "skills/improve-animations/AUDIT.md",
     "skills/improve-animations/PLAN-TEMPLATE.md",
     "skills/prototype/PICKER.md",
     "skills/ask-sonner/API.md",
     "skills/break-ui/CATALOG.md",
+    "skills/fix-layout-shift/CATALOG.md",
     "skills/emil-design-eng/COMPONENTS.md",
     "skills/emil-design-eng/PERFORMANCE.md",
 )
@@ -72,26 +82,21 @@ def table_rows(section: str) -> list[list[str]]:
 
 
 class ReadmeSkillMapTests(unittest.TestCase):
-    def test_job_table_separates_exclusive_motion_skills(self) -> None:
+    def test_reference_lists_every_skill_with_local_entry(self) -> None:
         section = reference_section(README.read_text(encoding="utf-8"))
-        rows = table_rows(section)
-        self.assertGreaterEqual(len(rows), 2, "job table is missing")
-        self.assertEqual(rows[0], ["You need to", "Use", "Does not"])
-        body = rows[1:]
-        self.assertEqual(len(body), len(SKILL_NAMES), body)
-        by_job = {row[0]: row for row in body}
-        for job, skill, forbidden in EXCLUSIVE_JOBS:
-            self.assertIn(job, by_job, job)
-            use, does_not = by_job[job][1], by_job[job][2]
-            self.assertIn(f"](./skills/{skill}/SKILL.md)", use)
-            self.assertIn(forbidden, does_not)
+        for name in SKILL_NAMES:
+            self.assertIn(f"](./skills/{name}/SKILL.md)", section, name)
+        for phrase in (
+            "fix-layout-shift",
+            "interrupt-ui",
+            "learn-taste",
+            "ask-emil",
+        ):
+            self.assertIn(phrase, section)
 
     def test_grouped_catalog_links_skills_and_companions(self) -> None:
         readme = README.read_text(encoding="utf-8")
         section = reference_section(readme)
-        self.assertIn("### Motion — write", section)
-        self.assertIn("### Motion — review, plan, hunt", section)
-        self.assertIn("### Design, libraries, native", section)
         for name in SKILL_NAMES:
             rel = f"skills/{name}/SKILL.md"
             self.assertIn(f"](./{rel})", section, name)
@@ -100,13 +105,13 @@ class ReadmeSkillMapTests(unittest.TestCase):
             self.assertIn(f"](./{rel})", section, rel)
             self.assertTrue((ROOT / rel).is_file(), rel)
         self.assertIn("npx skills add oldwinter/emilkowalski-skills --full-depth", readme)
-        self.assertIn("当前 14 个 skill", readme)
+        self.assertIn("当前 22 个 skill", readme)
         self.assertIn(
             "npx skills@latest add oldwinter/emilkowalski-skills --full-depth",
             readme,
         )
         self.assertNotIn("npx skills@latest add emilkowalski/skills", readme)
-        self.assertNotIn("skills/animate/SKILL.md)** — Builds an animation from scratch", readme)
+        self.assertIn("skills/animate/SKILL.md)** — Builds an animation from scratch", readme)
 
 
 if __name__ == "__main__":

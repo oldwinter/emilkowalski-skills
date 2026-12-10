@@ -16,6 +16,7 @@ ALLOWED_FRONTMATTER = {
     "compatibility",
     "metadata",
     "allowed-tools",
+    "disable-model-invocation",
 }
 
 
@@ -50,9 +51,9 @@ class ContractRegressionTests(unittest.TestCase):
             self.assertIn(f"name: {entry.parent.name}", metadata, entry)
             self.assertRegex(metadata, r"(?m)^description: .+")
 
-        for name in ("pick-ui-library", "prototype", "review-animations"):
+        for name in ("pick-ui-library", "prototype", "review-animations", "ask-emil", "learn-taste"):
             metadata = frontmatter((SKILLS / name / "SKILL.md").read_text(encoding="utf-8"))
-            self.assertIn('  disable-model-invocation: "true"', metadata, name)
+            self.assertRegex(metadata, r"(?m)^disable-model-invocation: true$", name)
 
     def test_skill_entries_stay_progressively_loadable(self) -> None:
         for entry in sorted(SKILLS.glob("*/SKILL.md")):
@@ -73,11 +74,9 @@ class ContractRegressionTests(unittest.TestCase):
 
     def test_swift_release_guidance_is_current(self) -> None:
         swift = (SKILLS / "write-swift" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Toolchain baseline: Swift 6.4", swift)
-        self.assertIn("Swift 6.3, when you've measured the need: `@specialized", swift)
-        self.assertIn("Shipped in Swift 6.4: `@inline(always)`", swift)
-        self.assertNotRegex(swift, r"(?i)6\.4.{0,30}unreleased|unreleased.{0,30}6\.4")
-        self.assertNotIn("6.4 ⚠", swift)
+        self.assertIn("Toolchain baseline: Swift 6.3.", swift)
+        self.assertIn("unless marked ⚠, which flags unreleased Swift 6.4 features", swift)
+        self.assertIn("6.4 ⚠", swift)
 
     def test_sonner_api_names_defaults_and_routing(self) -> None:
         skill = (SKILLS / "ask-sonner" / "SKILL.md").read_text(encoding="utf-8")
@@ -89,8 +88,8 @@ class ContractRegressionTests(unittest.TestCase):
         self.assertIn("default 24px", skill)
         self.assertIn("`'24px'`", api)
         self.assertIn("`string[]`", api)
-        self.assertIn(r"`number \| string`", api)
-        self.assertIn("renders only in an unnamed Toaster", skill)
+        self.assertIn(r"`string \| number`", api)
+        self.assertIn("a toaster without one renders only untargeted toasts", skill)
         self.assertNotIn("every toaster renders the toast", skill)
 
 
